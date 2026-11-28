@@ -20,3 +20,4 @@ ai/skills/writing-for-agents/
 
 # Skill-local credentials (never commit secrets)
 **/skills/*/env.*
+ai/personas/domain-expert/cache/
