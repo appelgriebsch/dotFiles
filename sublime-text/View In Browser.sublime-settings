@@ -1,3 +1,8 @@
 {
-  "browser": "safari"
+  "posix": {
+    "darwin": {
+      "helium": "open -a \"/Applications/Helium.app\""
+    }
+  },
+  "browser": "helium"
 }
