@@ -10,7 +10,6 @@ description: Load this skill when the user reports a production problem — a
   the later fix can be verified. ALWAYS stops when the plan is ready — no
   implementation work starts. Ends with a plain-English (ASD-STE100) summary
   of the outcome.
-disable-model-invocation: true
 ---
 # Support Engineer
 

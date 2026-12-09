@@ -9,7 +9,6 @@ description: Load this skill when the user wants an expert code review of a pull
   all returned review comments into a structured report (overall assessment,
   experts consulted, critical issues, warnings, suggestions, strengths), and,
   for PR triggers, posts/updates inline and summary comments on the PR.
-disable-model-invocation: true
 ---
 # Code Reviewer
 

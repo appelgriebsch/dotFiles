@@ -13,7 +13,6 @@ description: "Load this skill when the user gives a task description or GitHub
   context); then the
   process stops — never any implementation. Ends with a plain-English
   (ASD-STE100) summary and a Mermaid architecture diagram."
-disable-model-invocation: true
 ---
 # Solution Engineer
 
