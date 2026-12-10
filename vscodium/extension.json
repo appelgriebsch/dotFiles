@@ -33,10 +33,10 @@
   "standard.vscode-standard",
   "swiftlang.swift-vscode",
   "tamasfe.even-better-toml",
-  "teabyii.ayu",
   "the0807.git-graph-plus",
   "thenestruo.hexeditor-with-colors",
   "usernamehw.errorlens",
   "vscodevim.vim",
-  "waderyan.gitblame"
+  "waderyan.gitblame",
+  "wicked-labs.sequoia"
 ]

@@ -70,7 +70,6 @@
   "workbench.enableExperiments": false,
   "workbench.settings.enableNaturalLanguageSearch": false,
   "workbench.startupEditor": "welcomePage",
-  "workbench.iconTheme": "ayu",
   "workbench.editor.showTabs": "single",
   "workbench.activityBar.location": "top",
   "workbench.colorCustomizations": {},
@@ -85,8 +84,8 @@
   "diffEditor.experimental.showMoves": true,
   "githubPullRequests.pullRequestDescription": "Copilot",
   "githubPullRequests.fileListLayout": "tree",
-  "workbench.preferredDarkColorTheme": "Ayu Mirage",
-  "workbench.preferredLightColorTheme": "Ayu Light",
+  "workbench.preferredDarkColorTheme": "Sequoia Monochrome Dark",
+  "workbench.preferredLightColorTheme": "Sequoia Monochrome Light",
   "window.systemColorTheme": "auto",
   "githubPullRequests.createOnPublishBranch": "never",
   "inlineChat.notebookAgent": true,
@@ -112,5 +111,6 @@
     "**/.forgejo/workflows/*.yml",
     "**/.forgejo/workflows/*.yaml"
   ],
-  "rust-glancer.diagnostics.command": "clippy"
+  "rust-glancer.diagnostics.command": "clippy",
+  "workbench.iconTheme": "vs-minimal"
 }
