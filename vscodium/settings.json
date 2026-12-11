@@ -79,7 +79,7 @@
   "notebook.formatOnSave.enabled": true,
   "githubPullRequests.pullBranch": "never",
   "git.ignoreRebaseWarning": true,
-  "workbench.colorTheme": "Ayu Mirage",
+  "workbench.colorTheme": "Sequoia Retro",
   "git.blame.editorDecoration.enabled": true,
   "diffEditor.experimental.showMoves": true,
   "githubPullRequests.pullRequestDescription": "Copilot",

@@ -3,8 +3,8 @@
   "caret_extra_top": 13,
   "caret_style": "blink",
   "color_scheme": "auto",
-  "dark_color_scheme": "Packages/ayu/ayu-mirage.sublime-color-scheme",
-  "dark_theme": "ayu-mirage.sublime-theme",
+  "dark_color_scheme": "sequoia-monochrome-dark.sublime-color-scheme",
+  "dark_theme": "DAneo Minimal.sublime-theme",
   "draw_white_space": [
     "leading",
     "trailing"
@@ -36,8 +36,8 @@
     "solid"
   ],
   "index_files": false,
-  "light_color_scheme": "Packages/ayu/ayu-light.sublime-color-scheme",
-  "light_theme": "ayu-light.sublime-theme",
+  "light_color_scheme": "sequoia-monochrome-light.sublime-color-scheme",
+  "light_theme": "DAneo Minimal.sublime-theme",
   "line_padding_bottom": 3,
   "line_padding_top": 3,
   "margin": 20,
