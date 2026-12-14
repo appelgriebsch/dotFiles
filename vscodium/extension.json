@@ -13,6 +13,8 @@
   "dotenv.dotenv-vscode",
   "editorconfig.editorconfig",
   "fogio.coverlens",
+  "github.vscode-github-actions",
+  "github.vscode-pull-request-github",
   "graphql.vscode-graphql-syntax",
   "julialang.language-julia",
   "llvm-vs-code-extensions.lldb-dap",
