@@ -10,7 +10,7 @@
   "davidanson.vscode-markdownlint",
   "dbaeumer.vscode-eslint",
   "dbcode.dbcode",
-  "devshub-ai.devshub-dotenv",
+  "dotenv.dotenv-vscode",
   "editorconfig.editorconfig",
   "fogio.coverlens",
   "graphql.vscode-graphql-syntax",
