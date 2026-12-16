@@ -20,7 +20,7 @@ Agent skills are portable instructions invoked by name or automatically based on
 
 | Skill | Model-invocable | Description |
 | --- | --- | --- |
-| `ask-the-expert` | yes | Consult domain specialists in **Consultant** mode (ideation, brainstorming, troubleshooting, plan improvements) or **Reviewer** mode (explicit review of a PR, branch, repository, or snippet). Covers server-side JavaScript/TypeScript, CI/CD automation, observability, GIS, PostgreSQL, Python, Rust, Java with Spring Boot, Swift, web front-end, and web UI/UX. Dispatches a general-purpose child per matched domain — see [Domain specialists](#domain-specialists). Target repos can add their own experts via `## Expert: <id>` sections in the root `AGENTS.md` and set the output wording via a root `GLOSSARY.md`. |
+| `ask-the-expert` | yes | Consult domain specialists in **Consultant** mode (ideation, brainstorming, troubleshooting, plan improvements) or **Reviewer** mode (explicit review of a PR, branch, repository, or snippet). Covers server-side JavaScript/TypeScript, CI/CD automation, observability, GIS, PostgreSQL, Python, Rust, Java with Spring Boot, Swift, web front-end, and web UI/UX, and also security when a change is security-significant or the bill of materials has an open CVE in a third-party component. The security answer lists each vulnerability and its mitigation. Dispatches a general-purpose child per matched domain — see [Domain specialists](#domain-specialists). Target repos can add their own experts via `## Expert: <id>` sections in the root `AGENTS.md` and set the output wording via a root `GLOSSARY.md`. |
 | `query-postgres` | yes | Query Postgres. Use to query, inspect, analyze, run ad hoc SQL, or explore schema. Read-only by default; `--write` only after explicit confirmation. Uses `scripts/pg_query.sh` with per-environment credential files (`env.<environment>` in the skill directory). |
 | `test-containers` | yes | IT test containers. Use to start or stop the containers a project's integration tests need. Supports **docker**, **podman**, or the **macOS container CLI** (auto-detected via `scripts/detect_tool.sh`). Discovers the project's container setup from `AGENTS.md` → `*.instructions.md` → `README.md` → config files. |
 
@@ -48,6 +48,7 @@ Both modes apply [Ponytail](https://github.com/DietrichGebert/ponytail): the sma
 | `domains/swift.md` | Client- and server-side Swift, including desktop, mobile, web, WebAssembly, and CLI/TUI. |
 | `domains/web-frontend.md` | Client-side JavaScript/TypeScript, HTML/CSS, and current browser platform features such as WebGPU. |
 | `domains/ui-ux-design.md` | Progressive, fluent, mobile-first web UI/UX: design system, craft, and how a screen looks and flows. |
+| `domains/security.md` | Security of the change and of third-party components. Dispatched on a significant security-relevant change, or when the bill of materials has an open CVE. The answer lists each vulnerability and its mitigation. |
 
 #### Repo-defined experts and GLOSSARY.md
 

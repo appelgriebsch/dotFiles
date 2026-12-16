@@ -37,7 +37,7 @@ Load the `domain-expert` persona (which wraps and caches the external `ask-the-e
 
 ## Step 3: Merge and contextualize findings
 
-Merge **expert** findings only. Eliminate duplicates; lead with impact; answer the user's questions first. If a PR exists, skip comments already addressed on the PR. Apply review standards to ensure consistency and quality. Keep the consult's **Experts consulted** list (with sources and overrides) and its no-expert hints — they belong in the report.
+Merge **expert** findings only. Eliminate duplicates; lead with impact; answer the user's questions first. If a PR exists, skip comments already addressed on the PR. Apply review standards to ensure consistency and quality. Keep the consult's **Experts consulted** list (with sources and overrides), its no-expert hints, and, when the security expert ran, every vulnerability and its mitigation — they belong in the report. A vulnerability stays even when the same issue is also filed under a severity heading.
 
 **Done when:** one non-redundant finding list exists (sourced from experts) and standards have been applied.
 
@@ -75,6 +75,9 @@ Brief optional improvements.
 
 **Strengths ✅**
 2–3 concrete positives.
+
+**Vulnerabilities and mitigations**
+When the security expert ran: each vulnerability (location, severity, impact) and its mitigation, including open CVEs from the bill of materials. Write `None` when that expert found none. Omit this heading when the security expert did not run.
 
 **Bill of materials**
 Path, created or updated, critical updates, and CVEs from the consult.

@@ -1,10 +1,10 @@
 ---
 name: ask-the-expert
-description: Consult domain specialists. Use for Consultant work (ideation, brainstorming, troubleshooting, improvements to an implementation plan) or an explicit review of a pull request, branch, repository, or snippet, when that work touches server-side JavaScript/TypeScript, CI/CD automation, observability, GIS, PostgreSQL, Python, Rust, Java with Spring Boot, Swift, web front-end, or web UI/UX — or whenever another skill needs specialist input. Target repos can also define their own experts in `## Expert: <id>` sections of the root AGENTS.md.
+description: Consult domain specialists. Use for Consultant work (ideation, brainstorming, troubleshooting, improvements to an implementation plan) or an explicit review of a pull request, branch, repository, or snippet, when that work touches server-side JavaScript/TypeScript, CI/CD automation, observability, GIS, PostgreSQL, Python, Rust, Java with Spring Boot, Swift, web front-end, or web UI/UX, or when the change is security-significant or the bill of materials has an open CVE in a third-party component — or whenever another skill needs specialist input. Target repos can also define their own experts in `## Expert: <id>` sections of the root AGENTS.md.
 argument-hint: "Describe the code, technology, design question, or problem you would like expert input on."
 ---
 
-Orchestrate specialist input: match every technology in the screening **corpus** to a table domain or a repo-defined expert, dispatch all matches in parallel as general-purpose children, synthesize by mode. Domain judgment comes from those children. Ponytail, the modes, library research, and the bill of materials are defined in [`references/modes.md`](references/modes.md). Each child reads that file and exactly one domain definition: a file under [`references/domains/`](references/domains/) for a table domain, or the matching `## Expert: <id>` section of the corpus-root `AGENTS.md` for a repo-defined expert. The domain definition holds scenarios, idiom, and judgment.
+Orchestrate specialist input: match every technology in the screening **corpus** to a table domain or a repo-defined expert, dispatch all matches in parallel as general-purpose children, synthesize by mode. Domain judgment comes from those children. Ponytail, the modes, library research, and the bill of materials are defined in [`references/modes.md`](references/modes.md). Each child reads that file and exactly one domain definition: a file under [`references/domains/`](references/domains/) for a table domain, or the matching `## Expert: <id>` section of the corpus-root `AGENTS.md` for a repo-defined expert. The domain definition holds scenarios, idiom, and judgment, and the response when that definition requires one.
 
 ## Available experts
 
@@ -21,6 +21,9 @@ Orchestrate specialist input: match every technology in the screening **corpus**
 | Client- and server-side Swift, including desktop, mobile, web, and CLI | `swift` | `**/*.swift`, `Package.swift`, `*.xcodeproj`, `*.xcworkspace` |
 | Client-side JavaScript/TypeScript, HTML/CSS, browser platform (WebGPU and the rest) | `web-frontend` | `**/*.{html,css,scss}`, client components, browser DOM or GPU API use |
 | Web UI/UX — screens, flows, design systems, how an interface looks and behaves | `ui-ux-design` | A screen, flow, design system, usability failure, or how an interface looks or behaves, in the consultation question, ticket, or draft plan. View, layout, or stylesheet paths in the corpus |
+| Security of the change and of third-party components | `security` | A significant security-relevant change, or an open CVE on a third-party component in the revision's bill of materials. See Step 2. Formatting, comments, renames, and copy do not match |
+
+`security` is cross-cutting: it is dispatched in addition to every technology row that matches.
 
 Dispatch table domains and repo-defined experts (next section). Unmatched technologies in the corpus: record as *no expert available* and print the no-expert hint (Step 2).
 
@@ -78,6 +81,9 @@ Legwork on the screening corpus, plus the consultation question, ticket, and dra
 2. **Branch/whole-repo:** list top-level layout and key manifests, then sample/search for detection signals.
 3. **Named/snippet/design:** inspect only those materials; treat ticket text, stack traces, and design notes as additional signals when provided.
 4. **Consultation question, ticket, or draft plan:** apply this text to every row whose detection signals name it.
+5. **Security row.** Match `security` on either signal:
+   - **Significant change.** The screening corpus changes authentication, authorization, sessions, or tokens; cryptography or secrets; parsing or deserialization of untrusted input; network exposure; file or process execution driven by external input; CI or cloud permissions; or it adds a direct dependency or a base image. A diff that only reformats, comments, renames, edits copy, or moves an existing dependency's version does not match on this signal.
+   - **Open CVE.** Read the bill of materials of the revision under review, even when that file is outside a changeset. Use the file order and the CVE lookup in [`references/modes.md`](references/modes.md). When no bill of materials exists, use the manifests and lockfiles in the screening corpus. An identifier that affects a listed third-party version matches `security`. `none found` does not match. When the lookup does not run, do not match on this signal, record `CVEs not checked` in the evidence, and name that gap in the Ponytail close.
 
 Load `AGENTS.md` / `*.instructions.md` when present; pass constraints through to every child. Parse the corpus-root `AGENTS.md` for `## Expert: <id>` sections (see Repo-defined experts) and walk every repo-defined expert like a table row: matched per its `Signals:` (always when it has none), with any override of a table domain noted.
 
@@ -113,14 +119,14 @@ Each child prompt includes:
 
 - Consultation **mode** + the specific question
 - The instruction to follow `references/modes.md`
-- The instruction to read the domain definition — `references/domains/<id>.md` for a table domain, or the `## Expert: <id>` section of the corpus-root `AGENTS.md` (inline body, or the file it links to) for a repo-defined expert — and apply its scenarios, idiom, and judgment
+- The instruction to read the domain definition — `references/domains/<id>.md` for a table domain, or the `## Expert: <id>` section of the corpus-root `AGENTS.md` (inline body, or the file it links to) for a repo-defined expert — and apply its scenarios, idiom, judgment, and any response the definition requires
 - **Focus material** (diff/changeset, files, design, logs the caller cares about)
 - **Screening corpus** (PR diff vs full tree vs named paths)
 - **Codebase revision** (tag/SHA/`HEAD`) and how it was chosen
 - Paths/content from **that revision** for layouts, configs, and related modules the child needs (excerpts and paths, not findings)
 - Architecture/runtime constraints and AGENTS/instructions excerpts
 - **Glossary** terms from the corpus-root `GLOSSARY.md` (or `none`), with the instruction to use them verbatim in the answer and to flag a needed-but-missing term with a proposed definition
-- Note that other children are running in parallel on sibling domains (cover cross-cutting concerns in your domain; drop pure duplicate work)
+- Note that other children are running in parallel on sibling domains (cover cross-cutting concerns in your domain; drop pure duplicate work). A vulnerability and its mitigation are not duplicate work: the `security` child keeps every one
 - On **Reviewer**: "Return your bill-of-materials rows. The orchestrator stores the bill of materials."
 
 **Done when:** every `yes` row has child output in hand (or a hard invocation failure reported for that domain).
@@ -139,13 +145,15 @@ When any child leaves a library choice open, list the options and leave the choi
 
 On **Reviewer**, store the bill of materials as [`references/modes.md`](references/modes.md) defines. Merge returned rows by name. When two children report the same name and version, keep one row and combine the CVE notes. When no bill of materials existed, add a row for a declared dependency no child returned, with license `unknown` and CVEs `not checked`, and name it here as outside the matched domains.
 
+When `security` matched, include **Vulnerabilities and mitigations** from that child: every vulnerability (code finding or bill-of-materials CVE) with its location, severity, impact, and mitigation. Do not drop these as redundancy with another domain. Write `None` when that child found none.
+
 Shape by mode:
 
 - **Consultant:** the answer or recommended approach, risks, and ranked causes when the consult is troubleshooting
-- **Reviewer:** Critical / Warning / Suggestion, then the bill-of-materials path, critical updates, and CVEs
+- **Reviewer:** Critical / Warning / Suggestion, then the bill-of-materials path, critical updates, and CVEs. Vulnerabilities and mitigations, when `security` matched, come before the bill of materials
 
 Merge the children's Ponytail closes into one close of one or two lines: what the consult skipped or did not check, and the risk. Keep a risk that is specific to a domain. Drop a duplicate.
 
 Return only the consultation — no code writes or tickets unless explicitly asked. The Reviewer bill of materials is that ask: the synthesis includes its path.
 
-**Done when:** synthesized answer is returned, every matched domain's input is reflected (or failure called out), the Experts consulted list matches the inventory `yes` set (table + repo-defined), and the Ponytail close is present. On Reviewer, the bill of materials is stored and named in the synthesis, including critical updates and CVEs.
+**Done when:** synthesized answer is returned, every matched domain's input is reflected (or failure called out), the Experts consulted list matches the inventory `yes` set (table + repo-defined), and the Ponytail close is present. On Reviewer, the bill of materials is stored and named in the synthesis, including critical updates and CVEs. When `security` matched, every vulnerability and its mitigation is in the answer.
