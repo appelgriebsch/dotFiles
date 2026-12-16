@@ -10,8 +10,11 @@ description: "Load this skill when the user gives a task description or GitHub
   Phase 5 records the plan as GitHub Issue(s): ONE Issue if Step 4c sizes the
   plan S or M, or ONE EPIC plus tracer-bullet sub-tickets if Step 4c sizes it
   L or XL (very complex, multi-area, deep refactoring, or > ~256K-token
-  context); then the
-  process stops — never any implementation. Ends with a plain-English
+  context). When support-engineer invoked this skill and holds verification
+  tests, hand it the main ticket id (Phase 5) before Phase 6 so its tests use
+  that id. Phase 6 always commits its ADRs on the main-ticket branch and opens
+  or updates the draft PR for that id. Then the process stops — never any
+  implementation. Ends with a plain-English
   (ASD-STE100) summary and a Mermaid architecture diagram."
 ---
 # Solution Engineer
@@ -94,7 +97,7 @@ When Phase 4 is complete, STOP. Present the reviewed plan and the final overview
 - Do NOT write, modify, or scaffold any code, config, or files in the target repo. No implementation work starts.
 - Do NOT run Phase 5 or Phase 6 unless the user explicitly asks to continue. Do not create GitHub Issues, ADRs, or any other repo artifacts before that. Ticket creation happens ONLY in Phase 5, after the reviews (Step 4a, and Step 4b when frontend work exists) are complete.
 - Do not "prepare", "bootstrap", or pre-stage anything that belongs to implementation.
-- Phases 5 and 6 run ONLY if the user explicitly asks to continue after seeing the plan. A general "go ahead" is enough — but without it, do nothing. The Step 4c size only changes the ticket SHAPE in Phase 5: S or M → one Issue with the whole plan; L or XL → one EPIC Issue plus tracer-bullet sub-tickets. After Phases 5 and 6 the process STOPS — there is no implementation in this skill, ever; implementation is handed to another persona (for example software-engineer) working from the Issue(s).
+- Phases 5 and 6 run ONLY if the user explicitly asks to continue after seeing the plan. A general "go ahead" is enough — but without it, do nothing. The Step 4c size only changes the ticket SHAPE in Phase 5: S or M → one Issue with the whole plan; L or XL → one EPIC Issue plus tracer-bullet sub-tickets. After Phases 5 and 6 the process STOPS — there is no implementation in this skill, ever; implementation is handed to another persona (for example software-engineer) working from the Issue(s). When `support-engineer` is holding verification tests, the Phase 5 handback of the main ticket id happens before that stop.
 
 ## Phase 5 — Plan as GitHub Issue(s) (only after the user explicitly asks to continue past the plan)
 
@@ -105,11 +108,16 @@ Run this phase only when the user explicitly asked to continue after seeing the 
   - Ticket 1 is always the walking skeleton: minimal end-to-end path through the system, deployable, testable.
   - Every later ticket extends one slice end-to-end. No horizontal "build layer X for everything" tickets.
   - Each ticket: title, context, acceptance criteria (Gherkin-style or checklist), dependencies on other tickets, and the ADRs it implements.
-- Create the Issue(s) in the target repo (use the GitHub connector/tooling; confirm the target repo with the user if not given), with dependency links between tickets. After this phase, STOP — no implementation.
+- Create the Issue(s) in the target repo (use the GitHub connector/tooling; confirm the target repo with the user if not given), with dependency links between tickets.
+- The **main ticket** is that one Issue when the plan is S or M, and the EPIC when the plan is L or XL. Its id is the GitHub issue number `<n>`. Its branch is `feature/epic-<n>-<short-description>` when it is the EPIC, and `feature/issue-<n>-<short-description>` when it is the single Issue. Its draft PR title starts with `#<n>`.
+- If `support-engineer` invoked this skill and is holding verification unit tests, hand it the main ticket id as soon as the Issues exist, before Phase 6 and before you stop. It opens the draft PR from that id. That PR is its step, not implementation and not an Issue. Do not end the run between Issue creation and that draft PR.
+- After the Issues exist — and after that handback when it applies — no implementation. Continue with Phase 6, then stop.
 
 ## Phase 6 — ADRs in docs/ (only after the user explicitly asks to continue past the plan)
 
 For every significant decision (option chosen, architecture, technology, trade-offs, anything decided in Phase 3), record an Architecture Decision Record in the repo's `docs/adr/` folder (create it if missing), numbered `NNNN-kebab-title.md`, using the template in `adr-template.md` in this skill's directory. Link ADRs from the related GitHub Issues.
+
+Whenever this phase records one or more ADRs, commit them on the main-ticket branch from Phase 5 and push that branch. Create the branch from the repo's default branch when it does not exist yet. If a draft PR for that branch already exists, the ADRs go on that PR. If it does not, open a draft PR from that branch, titled as Phase 5 defines. The commit message includes `#<n>`. Do not commit the ADRs on the default branch, and do not open a second PR.
 
 After Phase 6, STOP: the process ends here. No implementation work happens in this skill.
 
@@ -119,7 +127,7 @@ End with:
 
 1. A summary in plain technical English following ASD-STE100 rules: keep sentences short, one idea per sentence, use the active voice, no idioms, only words with one clear meaning.
 2. A Mermaid diagram of the proposed system architecture and communication structure (components, external systems, data/control flow). Keep it accurate to the ADRs.
-3. A short list: the Step 4c t-shirt size (S, M, L, or XL) with its per-criterion justifications, what was skipped or not checked, any risk the user must know, and an offer to continue on request with Phase 5 (one Issue for S or M; one EPIC plus tracer-bullet sub-tickets for L or XL) and Phase 6 (ADRs). If Issues and ADRs were created (because the user asked to continue), link them here. Remind the user that after Phases 5/6 the process stops — implementation never happens in this skill.
+3. A short list: the Step 4c t-shirt size (S, M, L, or XL) with its per-criterion justifications, what was skipped or not checked, any risk the user must know, and an offer to continue on request with Phase 5 (one Issue for S or M; one EPIC plus tracer-bullet sub-tickets for L or XL) and Phase 6 (ADRs). If Issues and ADRs were created (because the user asked to continue), link them here, and name the main ticket id. Link the draft PR that carries the ADRs. When `support-engineer` added verification tests, that same PR carries them. Remind the user that after Phases 5/6 the process stops — implementation never happens in this skill.
 
 **Push to the ticket (mandatory whenever Phase 5 created ticket(s))**: post the ASD-STE100 summary (item 1), the Mermaid diagram (item 2), and the Step 4c t-shirt size (S, M, L, or XL) with its per-criterion justifications (from item 3) as a comment on the created ticket via the `issue-tracker` skill (`comment`). For L or XL plans, post it on the EPIC. Put the diagram in a fenced `mermaid` block (use a `{code}` block if the tracker needs Jira markup) and also attach the diagram source as `architecture.mmd` via the tracker attach operation. Post it before the chat overview, and link the comment or ticket in the chat overview. If posting fails, report the failure; never skip it silently.
 
