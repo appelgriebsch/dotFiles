@@ -1,46 +1,53 @@
 ---
 name: test-containers
-description: IT test containers. Use to start or stop the containers a project's integration tests need (docker, podman, or the macOS container CLI).
+description: Start or stop the containers a project needs for integration tests, using docker, podman, or the macOS container CLI in that order.
 ---
 
-# IT test containers
+Discover how this project starts IT containers, pick an available runtime, translate commands if needed, then start or stop.
 
-## Step 1 — Detect the tool
+## Workflow
 
-Run `scripts/detect_tool.sh`. It prints the selected tool on stdout. If it exits 1, relay stderr to the user and stop.
+### Step 1 — Detect the tool
 
-**Done when:** the tool name is known, or the run stopped on the script’s error.
+Run `scripts/detect_tool.sh`. It checks `docker` → `podman` → `container` and prints the first whose binary **and** daemon are available. Exit 1: relay stderr and stop.
 
-## Step 2 — Discover the project's container setup
+**Done when:** the tool name is known, or the run stopped with the script’s error.
 
-Follow [`references/config-discovery.md`](references/config-discovery.md): `AGENTS.md` → `*.instructions.md` → `README.md` → config-file fallback. Copy documented commands verbatim, then reconcile in step 3.
+### Step 2 — Discover the project setup
 
-**Done when:** start (and optional stop) commands or the plugin flow are identified, including the file they came from.
+In order:
 
-## Step 3 — Reconcile commands with the detected tool
+1. Grep `AGENTS.md`, `*.instructions.md`, and `README.md` for container startup instructions.
+2. If none, detect `docker-compose.yml`/`compose.yaml`, Maven `docker-maven-plugin`/fabric8, Testcontainers, or Gradle equivalents.
 
-If the instructions name a different tool than the one detected, translate using [`references/command-mapping.md`](references/command-mapping.md):
+Exact patterns: [`references/config-discovery.md`](references/config-discovery.md).
 
-- Plain CLI (`ps`, `kill`, `rm`, `run`, `logs`): substitute per that table.
-- Maven/Testcontainers (e.g. `mvn -Pit docker:start`): prefer `DOCKER_HOST` pointed at podman's Docker-API-compatible socket over rewriting Maven goals — the plugin talks to the Docker API.
-- macOS `container` CLI with compose or the Docker API (Testcontainers, docker-maven-plugin): tell the user this combination isn't natively supported and ask how to proceed. Manual extraction into `container run` only with user opt-in — see "Manual extraction fallback" in `command-mapping.md`. Run the rest of the Maven lifecycle with `-Ddocker.skip=true`.
+**Done when:** start (and optional stop) commands or plugin flow are identified.
+
+### Step 3 — Reconcile with the detected tool
+
+If instructions name a different tool than detected, translate:
+
+- Plain CLI (`ps`, `kill`, `rm`, `run`, `logs`) — table in [`references/command-mapping.md`](references/command-mapping.md).
+- Maven/Testcontainers (`mvn -Pit docker:start`) — prefer `DOCKER_HOST` pointed at podman’s Docker-API socket rather than rewriting Maven goals.
+- macOS `container` CLI with compose or Docker API (Testcontainers, docker-maven-plugin) — tell the user this combination isn’t natively supported and ask how to proceed. If they want direct `container run`, extract image/alias/env/port per **Manual extraction fallback** in that mapping file; run the rest of Maven with `-Ddocker.skip=true`.
 
 **Done when:** the final command list (or user-approved fallback) is ready to run.
 
-## Step 4 — Start
+### Step 4 — Execute start
 
-Run the start command(s). Prefer any documented cleanup first (kill/remove stale containers), translated per step 3.
+Prefer any documented cleanup first (kill/remove stale containers), translated per Step 3, then run the start command(s).
 
 **Done when:** start commands finished without unhandled failure.
 
-## Step 5 — Verify
+### Step 5 — Verify
 
-List containers with the tool-appropriate list command (`docker ps` / `podman ps` / `container list`) and confirm the expected services/ports are present before saying IT tests are ready.
+List containers (`docker ps` / `podman ps` / `container list`) and confirm expected services/ports before saying IT tests are ready.
 
-**Done when:** expected services/ports appear in the list output, or every gap is reported.
+**Done when:** expected services/ports appear in the list (or gaps are reported).
 
-## Step 6 — Stop / cleanup
+### Step 6 — Stop / cleanup
 
-When asked to tear down, run the project's documented stop command (translated the same way), or kill/remove containers started by this session if no stop command is documented. Confirm with the user before removing containers not obviously related to this project.
+When asked to tear down, run the project’s documented stop command (translated the same way), or kill/remove containers started by this session if no stop command is documented. Confirm before removing containers not obviously related to this project.
 
-**Done when:** stop/cleanup completed, or the user declined those removals.
+**Done when:** stop/cleanup completed (or the user declined unsafe removals).
