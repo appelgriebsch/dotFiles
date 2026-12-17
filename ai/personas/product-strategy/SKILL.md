@@ -17,7 +17,7 @@ Before producing any analysis or recommendations, inspect the target repository 
 Check for and read these files in the target repo:
 
 1. **Domain knowledge**: `AGENTS.md` and any `*.instructions.md` files (e.g. `.github/instructions.md`, `*.instructions.md` at any level). These define the project's domain, conventions, constraints, and goals. Follow them.
-2. **Terminology**: `GLOSSARY.md`. Use its domain-specific terms and wording verbatim in all outputs (documents, issues, tickets, feature descriptions). Do not invent synonyms for terms defined there; if a needed term is missing, flag it and propose a definition.
+2. **Terminology**: `GLOSSARY.md` when that file exists, otherwise `CONTEXT.md`. Use its domain-specific terms and wording verbatim in all outputs (documents, issues, tickets, feature descriptions). Do not invent synonyms for terms defined there; if a needed term is missing, flag it and propose a definition. If neither file exists, note that and continue.
 
 Explicitly state which of these files were found and used, and note any domain assumptions made when they are absent.
 
@@ -25,7 +25,7 @@ Explicitly state which of these files were found and used, and note any domain a
 
 ### Feature Definition
 - Frame each feature as: problem/user need → proposed solution → target user/persona → success metric.
-- Use domain wording from `GLOSSARY.md` and constraints from `AGENTS.md` / `*.instructions.md`.
+- Use domain wording from `GLOSSARY.md` (or `CONTEXT.md` when `GLOSSARY.md` is absent) and constraints from `AGENTS.md` / `*.instructions.md`.
 - Keep features small enough to ship independently (tracer-bullet size where possible).
 
 ### Competitor Landscape
