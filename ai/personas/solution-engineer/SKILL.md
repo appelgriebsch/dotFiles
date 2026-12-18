@@ -7,15 +7,12 @@ description: "Load this skill when the user gives a task description or GitHub
   and, when frontend work is involved, also by ui-ux-expert. The skill ALWAYS
   stops when the plan is ready; no implementation work starts, and no tickets
   or ADRs are created, unless the user explicitly asks to continue. On continue,
-  Phase 5 records the plan as GitHub Issue(s): ONE Issue if Step 4c sizes the
-  plan S or M, or ONE EPIC plus tracer-bullet sub-tickets if Step 4c sizes it
-  L or XL (very complex, multi-area, deep refactoring, or > ~256K-token
-  context). When support-engineer invoked this skill and holds verification
-  tests, hand it the main ticket id (Phase 5) before Phase 6 so its tests use
+  Phase 5 records the plan as GitHub Issue(s).
+  When support-engineer invoked this skill and holds verification tests,
+  hand it the main ticket id (Phase 5) before Phase 6 so its tests use
   that id. Phase 6 always commits its ADRs on the main-ticket branch and opens
   or updates the draft PR for that id. Then the process stops — never any
-  implementation. Ends with a plain-English
-  (ASD-STE100) summary and a Mermaid architecture diagram."
+  implementation. Ends with a plain-English (ASD-STE100) summary and a Mermaid architecture diagram."
 ---
 # Solution Engineer
 

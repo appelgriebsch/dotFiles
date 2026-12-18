@@ -11,8 +11,8 @@ description: Load this skill when the user reports a production problem — a
   the main ticket id from solution-engineer Phase 5. ADRs from that
   solution-engineer run are committed on the same branch and PR. ALWAYS stops
   when the plan is ready — no implementation work starts. The draft PR waits
-  until those Issues exist. Ends with a plain-English
-  (ASD-STE100) summary of the outcome.
+  until those Issues exist. Ends with a plain-English (ASD-STE100) summary
+  of the outcome.
 ---
 # Support Engineer
 
