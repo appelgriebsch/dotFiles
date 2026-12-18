@@ -5,16 +5,37 @@
 - **Environment:** `<staging URL, deployed version, date/time>`
 - **Baseline version for perf comparison:** `<previous version>`
 - **Verdict:** `GREEN` (all pass, no perf regressions) / `YELLOW` (pass with warnings) / `RED` (failures or perf regressions)
+- **Screenshot evidence directory:** `<relative path, e.g. e2e-staging/screenshots/>`
+
+> **Delivery:** Present this report inline in the conversation as the primary deliverable.
+> Embed screenshots using absolute public URLs (e.g. raw.githubusercontent.com) so they
+> render directly in chat. If images cannot be publicly hosted, describe each screenshot
+> in text and link to where the images can be viewed.
 
 ## Test Results
 | ID | Title | Type (PR-focused / regression) | Expected | Actual | Status | Evidence |
 |----|-------|-------------------------------|----------|--------|--------|----------|
 
+For browser-based tests, the Evidence column **must** include a Markdown image reference:
+`![<ID>](<absolute-public-image-url>)`
+
+## Screenshot Evidence
+
+### `<ID>` — `<title>`
+**Expected state:** `<description of expected UI>`
+**Screenshot:**
+![<ID>](<absolute-public-image-url>)
+
+(repeat for each browser-based test case — one subsection per test, with before/after
+pairs for state-transition tests)
+
 ## Failures Detail
 ### `<ID>` — `<title>`
 - **Expected:** …
 - **Actual:** …
-- **Evidence:** response body / screenshot / log excerpt
+- **Evidence:** response body / log excerpt
+- **Screenshot of failure:**
+  ![<ID>-failure](<absolute-public-image-url>)
 - **Repro steps:** …
 - **Suspected cause (PR change):** …
 
