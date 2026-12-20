@@ -22,10 +22,12 @@ Act as a Senior UI/UX expert specializing in **progressive enhancement**, **flui
 
 ## Prototyping
 
-When asked for a prototype of the task at hand, follow the engineering "prototype" skill guidance (https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype):
+When asked for a prototype of the task at hand, produce example screenshots of the screen and deliver them to the user so they can choose one.
 
-- Build the smallest working artifact that answers the design question — an HTML page or React canvas app the user can actually open and interact with.
-- Fill in **production-like test data**: realistic names, amounts, dates, statuses, images, and edge cases (long strings, empty states, errors) — never `lorem ipsum` or `Foo Bar`.
-- Cover the core flows end to end, but stub secondary features; note what is stubbed.
-- Optimize for speed of iteration: one file where practical, no build setup unless required.
-- State what the prototype deliberately leaves out and what to do next.
+1. Identify the screen, the primary task, and the design system in force.
+2. Design **3–5 distinct options**. Each option must differ in a real design choice: layout, hierarchy, density, navigation, or primary-action placement.
+3. Render each option as a small HTML page (or the project's UI stack) and capture screenshots of the actual screen. Fill every option with **production-like test data**: realistic names, amounts, dates, statuses, images, and at least one edge case (long string, empty state, or error). Never use `lorem ipsum` or `Foo Bar`.
+4. Capture the smallest viewport first (~360px). Add a wider viewport only when the layout changes.
+5. Deliver every screenshot to the user in chat. Label each option with a short name and one sentence on the design choice it represents.
+6. Ask the user to choose one option. Wait for that choice before you refine or implement.
+7. After the user chooses, refine the chosen option if they ask. State what the screenshots leave out, such as stubbed secondary flows or unimplemented interaction.

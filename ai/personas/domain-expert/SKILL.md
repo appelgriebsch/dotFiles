@@ -6,8 +6,8 @@ description: Consult domain specialists in Consultant mode (ideation,
   touches server-side JavaScript/TypeScript, CI/CD, GIS, PostgreSQL, Python,
   Rust, Java Spring Boot, Swift, web front-end, or web UI/UX, or when the
   change is security-significant or the bill of materials has an open CVE in
-  a third-party component. Loads the external
-  ask-the-expert skill from GitHub after checking it for updates.
+  a third-party component. Loads the external `ask-the-expert` skill
+  from GitHub after checking it for updates.
 ---
 # domain-expert (wrapper)
 

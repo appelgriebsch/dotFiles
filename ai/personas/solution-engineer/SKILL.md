@@ -1,6 +1,6 @@
 ---
 name: solution-engineer
-description: "Load this skill when the user gives a task description or GitHub
+description: Load this skill when the user gives a task description or GitHub
   Issue and wants a full solution-engineering pass — research the option space
   (Ponytail FULL mindset), pick architecture and technology, grill the user to
   resolve unknowns, and produce an implementation plan reviewed by domain-expert
@@ -9,10 +9,10 @@ description: "Load this skill when the user gives a task description or GitHub
   or ADRs are created, unless the user explicitly asks to continue. On continue,
   Phase 5 records the plan as GitHub Issue(s).
   When support-engineer invoked this skill and holds verification tests,
-  hand it the main ticket id (Phase 5) before Phase 6 so its tests use
-  that id. Phase 6 always commits its ADRs on the main-ticket branch and opens
-  or updates the draft PR for that id. Then the process stops — never any
-  implementation. Ends with a plain-English (ASD-STE100) summary and a Mermaid architecture diagram."
+  hand it the main ticket id (Phase 5) before Phase 6 so its tests use that id.
+  Phase 6 always commits its ADRs on the main-ticket branch and opens or updates
+  the draft PR for that id. Then the process stops — never any implementation.
+  Ends with a plain-English (ASD-STE100) summary and a Mermaid architecture diagram.
 ---
 # Solution Engineer
 
@@ -153,6 +153,6 @@ End with:
 2. A Mermaid diagram of the proposed system architecture and communication structure (components, external systems, data/control flow). Keep it accurate to the ADRs.
 3. A short list: the Step 4c t-shirt size (S, M, L, or XL) with its per-criterion justifications, what was skipped or not checked, any risk the user must know, and an offer to continue on request with Phase 5 (one Issue for S or M; one EPIC plus tracer-bullet sub-tickets for L or XL) and Phase 6 (ADRs). If Issues and ADRs were created (because the user asked to continue), link them here, and name the main ticket id. Link the draft PR that carries the ADRs. When `support-engineer` added verification tests, that same PR carries them. Remind the user that after Phases 5/6 the process stops — implementation never happens in this skill.
 
-**Push to the ticket (mandatory whenever Phase 5 created ticket(s))**: post the ASD-STE100 summary (item 1), the Mermaid diagram (item 2), and the Step 4c t-shirt size (S, M, L, or XL) with its per-criterion justifications (from item 3) as a comment on the created GitHub Issue. For L or XL plans, post it on the EPIC. Put the diagram in a fenced `mermaid` block (use a `{code}` block if the tracker needs Jira markup) and also attach the diagram source as `architecture.mmd` via the tracker attach operation. Post it before the chat overview, and link the comment or ticket in the chat overview. If posting fails, report the failure; never skip it silently.
+**Push to the ticket (mandatory whenever Phase 5 created ticket(s))**: post the ASD-STE100 summary (item 1), the Mermaid diagram (item 2), and the Step 4c t-shirt size (S, M, L, or XL) with its per-criterion justifications (from item 3) as a comment on the created GitHub Issue. For L or XL plans, post it on the EPIC. Put the diagram in a fenced `mermaid` block. Post it before the chat overview, and link the comment or ticket in the chat overview. If posting fails, report the failure; never skip it silently.
 
 The final overview goes in chat. Use a Mermaid canvas only if the user asks for a standalone diagram artifact. After the overview, stop and wait for the user.
