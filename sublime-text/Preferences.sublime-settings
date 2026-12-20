@@ -45,7 +45,7 @@
   "relative_line_numbers": true,
   "remember_open_files": false,
   "show_sidebar_disclosure": false,
-  "sublime_merge_path": "/Applications/GitComet Pro.app/Contents/MacOS/gitcomet-pro",
+  "sublime_merge_path": "~/.local/bin/ramo",
   "tab_size": 2,
   "theme": "auto",
   "translate_tabs_to_spaces": true,
