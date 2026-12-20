@@ -133,7 +133,7 @@ Run this phase only when the user explicitly asked to continue after seeing the 
   - Every later ticket extends one slice end-to-end. No horizontal "build layer X for everything" tickets.
   - Each ticket: title, context, acceptance criteria (Gherkin-style or checklist), dependencies on other tickets, and the ADRs it implements.
 - Create the Issue(s) in the target repo (use the GitHub connector/tooling; confirm the target repo with the user if not given), with dependency links between tickets.
-- The **main ticket** is that one Issue when the plan is S or M, and the EPIC when the plan is L or XL. Its id is the GitHub issue number `<n>`. Its branch is `feature/epic-<n>-<short-description>` when it is the EPIC, and `feature/issue-<n>-<short-description>` when it is the single Issue. Its draft PR title starts with `#<n>`.
+- The **main ticket** is that one Issue when the plan is S or M, and the EPIC when the plan is L or XL. Its id is the GitHub issue number `<n>`. Its branch is `feature/epic-<n>-<slug>` when it is the EPIC, and `feature/issue-<n>-<slug>` when it is the single Issue. Its draft PR title starts with `#<n>`.
 - If `support-engineer` invoked this skill and is holding verification unit tests, hand it the main ticket id as soon as the Issues exist, before Phase 6 and before you stop. It opens the draft PR from that id. That PR is its step, not implementation and not an Issue. Do not end the run between Issue creation and that draft PR.
 - After the Issues exist — and after that handback when it applies — no implementation. Continue with Phase 6, then stop.
 

@@ -8,9 +8,11 @@
 - **Screenshot evidence directory:** `<relative path, e.g. e2e-staging/screenshots/>`
 
 > **Delivery:** Present this report inline in the conversation as the primary deliverable.
-> Embed screenshots using absolute public URLs (e.g. raw.githubusercontent.com) so they
-> render directly in chat. If images cannot be publicly hosted, describe each screenshot
-> in text and link to where the images can be viewed.
+> Do not push artifacts to a public repository without the user's explicit approval —
+> screenshots can contain staging data. By default, describe each screenshot in text and
+> link to where the images are stored (private by default). Use absolute public URLs
+> (e.g. raw.githubusercontent.com) only when the user explicitly approves public hosting,
+> so images render directly in chat.
 
 ## Test Results
 | ID | Title | Type (PR-focused / regression) | Expected | Actual | Status | Evidence |

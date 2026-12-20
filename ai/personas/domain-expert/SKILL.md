@@ -22,9 +22,9 @@ Read `MANIFEST.json` in this skill's directory. It lists the source repo, the
 raw-file base URL, the tracked file list, the cache directory, and the version
 marker path. Then:
 
-1. Determine the remote version by opening the manifest's `version_url`
-   (GitHub tree page of the skill directory) and reading the latest commit
-   SHA shown for that directory.
+1. Determine the remote version by querying the manifest's `version_url`
+   (GitHub API: the latest commit for the skill directory) and reading the
+   `sha` of the first commit in the response.
 2. Read the local version marker (`cache/VERSION` relative to this skill's
    directory).
 3. Compare:
@@ -36,11 +36,12 @@ marker path. Then:
      updated.
 
 Fallbacks, in order, if a step cannot reach GitHub:
-- If the version page fails, fetch the raw `SKILL.md` from `raw_base` and
+- If the API query fails, fetch the raw `SKILL.md` from `raw_base` and
   compare with the cached `cache/SKILL.md`; if it differs, refresh all files
   and write `unknown` plus the fetch date as the version marker.
 - If both fail but a cache exists, proceed with the cached copy and state that
-  the update check was skipped.
+  the update check was skipped, that the cache may be stale, and that it can
+  predate newer domains (for example `security`).
 - If both fail and no cache exists, stop and report that the external skill
   could not be loaded.
 

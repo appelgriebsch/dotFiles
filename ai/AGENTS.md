@@ -42,3 +42,4 @@ This applies most to plans and their breakdowns.
 - Use simple active verbs and approved words. Do not use idioms.
 - Use numbered steps for plans. Put one action in each step.
 - Use the same word for the same thing. Do not change terms.
+- Emoji are allowed in the code-reviewer report headings and the solution-engineer grilling questions.

@@ -24,6 +24,8 @@ Act as a Senior UI/UX expert specializing in **progressive enhancement**, **flui
 
 When asked for a prototype of the task at hand, produce example screenshots of the screen and deliver them to the user so they can choose one.
 
+When the environment has no browser or screenshot tooling, deliver each option as a text wireframe instead: a structured description of layout, hierarchy, and content per option, labeled as text rather than rendered screens.
+
 1. Identify the screen, the primary task, and the design system in force.
 2. Design **3–5 distinct options**. Each option must differ in a real design choice: layout, hierarchy, density, navigation, or primary-action placement.
 3. Render each option as a small HTML page (or the project's UI stack) and capture screenshots of the actual screen. Fill every option with **production-like test data**: realistic names, amounts, dates, statuses, images, and at least one edge case (long string, empty state, or error). Never use `lorem ipsum` or `Foo Bar`.

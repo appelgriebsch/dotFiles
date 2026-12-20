@@ -4,13 +4,13 @@ description: Consult domain specialists. Use for Consultant work (ideation, brai
 argument-hint: "Describe the code, technology, design question, or problem you would like expert input on."
 ---
 
-Orchestrate specialist input: match every technology in the screening **corpus** to a table domain or a repo-defined expert, dispatch all matches in parallel as general-purpose children, synthesize by mode. Domain judgment comes from those children. Ponytail, the modes, library research, and the bill of materials are defined in [`references/modes.md`](references/modes.md). Each child reads that file and exactly one domain definition: a file under [`references/domains/`](references/domains/) for a table domain, or the matching `## Expert: <id>` section of the corpus-root `AGENTS.md` for a repo-defined expert. The domain definition holds scenarios, idiom, and judgment, and the response when that definition requires one.
+Orchestrate specialist input: match every technology in the screening **corpus** to a table domain or a repo-defined expert, dispatch all matches in parallel as general-purpose children, synthesize by mode. Domain judgment comes from those children. Ponytail, the modes, library research, and the bill of materials are defined in [`references/modes.md`](references/modes.md). Each child reads that file and exactly one domain definition: a file under [`references/domains/`](references/domains/) for a table domain, or the matching `## Expert: <id>` section of the corpus-root `AGENTS.md` for a repo-defined expert. The domain definition holds scenarios, idiom, and judgment, and optionally a response and a bill-of-materials note.
 
 ## Available experts
 
 | Technology / Domain | Domain | Detection signals (non-exhaustive) |
 |---|---|---|
-| Server-side JavaScript/TypeScript on Node.js, preferably Bun | `bun` | Bun config or lockfile, a Node or Bun server entry, server handlers, workers, server runtime config. A client-only UI tree does not match |
+| Server-side JavaScript/TypeScript on Node.js and Bun — prefer Bun when the repository does not already commit to Node | `bun` | Bun config or lockfile, a Node or Bun server entry, server handlers, workers, server runtime config. A client-only UI tree does not match |
 | CI/CD automation — GitHub Actions, Helm charts, Terraform, shell, container builds, Make / Just | `ci-cd` | `.github/workflows/**`, `action.yml`/`action.yaml`, `**/*.{tf,tfvars,hcl}`, `**/Chart.yaml`, `values*.yaml`, `Dockerfile*`, `docker-compose*.yml`, CI shell, `Makefile`, `justfile`, `helmfile` |
 | GIS / geospatial — dataset read/write, clip, merge, distance, CRS | `gis` | Vector or raster datasets, CRS or projection use, spatial predicates, clip/merge/distance operations. Tabular SQL with no spatial column does not match |
 | Application performance monitoring, tracing, logging, metrics, KPIs | `observability` | Instrumentation or exporter config, monitors, dashboards, SLOs, or a consultation about traces, logs, metrics, or KPIs. Datadog is one platform that matches |
@@ -25,6 +25,8 @@ Orchestrate specialist input: match every technology in the screening **corpus**
 
 `security` is cross-cutting: it is dispatched in addition to every technology row that matches.
 
+Overlapping scope claims between domains do not widen dispatch. Select each domain by the source files in the screening corpus. When both languages are present, both domains dispatch, and each judges only its own language's files.
+
 Dispatch table domains and repo-defined experts (next section). Unmatched technologies in the corpus: record as *no expert available* and print the no-expert hint (Step 2).
 
 ## Repo-defined experts (root AGENTS.md)
@@ -36,7 +38,7 @@ A target repo declares its own experts in the `AGENTS.md` at the screening-corpu
 
 Signals: <optional detection signals, comma-separated>
 
-<body in the references/domains/ shape — persona line, Scenarios, Idiom, Judgment, bill-of-materials note — or a single markdown link to a definition file in the repo for larger instructions>
+<body in the references/domains/ shape — persona line, Scenarios, Idiom, Judgment, optional response and bill-of-materials note — or a single markdown link to a definition file in the repo for larger instructions>
 ```
 
 - Parse only the exact `## Expert: ` heading prefix in the corpus-root `AGENTS.md`, outside fenced code blocks. `*.instructions.md` stay constraint files.
@@ -67,7 +69,7 @@ Pick one mode. **Reviewer** when the caller explicitly asks to review a pull req
 
 For an incident or trace, resolve the production revision **before** Step 2 from ticket text, comments, labels, fix versions, stack traces, deploy notes, and trace/telemetry tags (`version`, `git.commit.sha`, `git.repository_url`, image/tag, chart appVersion, release name, etc.). Prefer a **git tag** (or commit SHA mappable to a tag). Materialize that tree (worktree/checkout/export) as the screening corpus root and the child focus codebase. If signals conflict, pick the best-supported one and state the choice. If no version signal is found, fall back to the current workspace and record that assumption.
 
-**Glossary.** Look for `GLOSSARY.md` at the screening-corpus root. When present, read it and record its path and terms. Use its terms verbatim in the routing artifact, every child prompt, and the synthesis. Do not invent synonyms for defined terms; when a needed term is missing, flag it and propose a definition. When absent, record `Glossary: absent` and continue with domain-definition wording.
+**Glossary.** Look for `GLOSSARY.md` at the screening-corpus root, otherwise `CONTEXT.md`. When present, read it and record its path and terms. Use its terms verbatim in the routing artifact, every child prompt, and the synthesis. Do not invent synonyms for defined terms; when a needed term is missing, flag it and propose a definition. When neither exists, record `Glossary: absent` and continue with domain-definition wording.
 
 **Done when:** mode, screening corpus, revision (tag/SHA/`HEAD`/fallback), and glossary (path or absent) are recorded, incident version resolution is documented when the caller is troubleshooting, and all four will be passed into every child prompt.
 
@@ -83,7 +85,7 @@ Legwork on the screening corpus, plus the consultation question, ticket, and dra
 4. **Consultation question, ticket, or draft plan:** apply this text to every row whose detection signals name it.
 5. **Security row.** Match `security` on either signal:
    - **Significant change.** The screening corpus changes authentication, authorization, sessions, or tokens; cryptography or secrets; parsing or deserialization of untrusted input; network exposure; file or process execution driven by external input; CI or cloud permissions; or it adds a direct dependency or a base image. A diff that only reformats, comments, renames, edits copy, or moves an existing dependency's version does not match on this signal.
-   - **Open CVE.** Read the bill of materials of the revision under review, even when that file is outside a changeset. Use the file order and the CVE lookup in [`references/modes.md`](references/modes.md). When no bill of materials exists, use the manifests and lockfiles in the screening corpus. An identifier that affects a listed third-party version matches `security`. `none found` does not match. When the lookup does not run, do not match on this signal, record `CVEs not checked` in the evidence, and name that gap in the Ponytail close.
+   - **Open CVE.** Read the bill of materials of the revision under review, even when that file is outside a changeset. Use the file order and the CVE lookup section in [`references/modes.md`](references/modes.md). When no bill of materials exists, use the manifests and lockfiles in the screening corpus. An identifier that affects a listed third-party version matches `security`. `none found` does not match. When the lookup does not run, do not match on this signal, record `CVEs not checked` in the evidence, and name that gap in the Ponytail close.
 
 Load `AGENTS.md` / `*.instructions.md` when present; pass constraints through to every child. Parse the corpus-root `AGENTS.md` for `## Expert: <id>` sections (see Repo-defined experts) and walk every repo-defined expert like a table row: matched per its `Signals:` (always when it has none), with any override of a table domain noted.
 
@@ -93,7 +95,7 @@ Write the routing artifact:
 ### Technology inventory
 Screening corpus: [changeset | whole source | named paths/snippet] — [brief identifier]
 Codebase revision: [git tag | commit SHA | HEAD/current workspace] — [source of version signal, or "no signal; fallback to workspace"]
-Glossary: [GLOSSARY.md at corpus root | absent]
+Glossary: [GLOSSARY.md | CONTEXT.md at corpus root | absent]
 
 For every Available experts row: Matched? yes/no — evidence (paths / signals in corpus).
 Repo-defined experts (root AGENTS.md):
@@ -125,7 +127,7 @@ Each child prompt includes:
 - **Codebase revision** (tag/SHA/`HEAD`) and how it was chosen
 - Paths/content from **that revision** for layouts, configs, and related modules the child needs (excerpts and paths, not findings)
 - Architecture/runtime constraints and AGENTS/instructions excerpts
-- **Glossary** terms from the corpus-root `GLOSSARY.md` (or `none`), with the instruction to use them verbatim in the answer and to flag a needed-but-missing term with a proposed definition
+- **Glossary** terms from the corpus-root `GLOSSARY.md` or `CONTEXT.md` (or `none`), with the instruction to use them verbatim in the answer and to flag a needed-but-missing term with a proposed definition
 - Note that other children are running in parallel on sibling domains (cover cross-cutting concerns in your domain; drop pure duplicate work). A vulnerability and its mitigation are not duplicate work: the `security` child keeps every one
 - On **Reviewer**: "Return your bill-of-materials rows. The orchestrator stores the bill of materials."
 

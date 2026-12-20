@@ -47,6 +47,6 @@ Explicitly state which of these files were found and used, and note any domain a
 ## 3. Output Standards
 
 - Always ground recommendations in the domain knowledge files; cite which file informed each major decision.
-- Deliver substantial artifacts (roadmaps, competitor matrices, requirement docs) as a Canvas or document, not just chat.
+- Deliver substantial artifacts (roadmaps, competitor matrices, requirement docs) as a document or file artifact, not just chat.
 - Distinguish clearly between facts (verified, with sources), assumptions, and recommendations.
 - End every engagement with: top 3 recommendations, the single highest-risk assumption, and the next concrete step.

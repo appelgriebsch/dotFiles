@@ -10,7 +10,7 @@ Configuration, skills, and personas for [Grok Build](https://x.ai) (`~/.grok/`),
 | `grok/lsp.json` | LSP server configurations for TypeScript (typescript-language-server), Python (pyright), and Rust (rust-analyzer). |
 | `vibe/config.toml` | Portable Mistral Vibe config — active model (`mistral-large-4`), default agent, MCP servers (crates-io, bun-mcp, github, datadog). Uses **`${ENV}` placeholders** for secrets. |
 | `skills/` | Agent skills (portable instructions invoked by name or automatically based on their description). See [Skills](#skills-skills). |
-| `personas/` | Vibe personas — senior specialist roles with quality gates, user-invoked only (except `domain-expert`). See [Personas](#personas-personas). |
+| `personas/` | Vibe personas — senior specialist roles with quality gates. All are user-invoked only, except `domain-expert`, `code-reviewer`, `solution-engineer`, `support-engineer`, and `ui-ux-expert`, which stay model-invocable. See [Personas](#personas-personas). |
 
 ---
 
@@ -60,7 +60,7 @@ A target repo declares its own experts in the root `AGENTS.md`, one `## Expert: 
 
 Vibe personas are senior specialist roles. They **enforce** quality gates, **require** user interaction, and **produce** standardized, ASD-STE100 compliant outputs. All personas except `domain-expert`, `code-reviewer`, `solution-engineer`, `support-engineer`, and `ui-ux-expert` have `disable-model-invocation: true` — they are **only** triggered manually by the user. Those five stay model-invocable so personas can load each other mid-run (e.g. `software-engineer` Step 4 → `code-reviewer`, `solution-engineer` Step 4b → `ui-ux-expert`, `support-engineer` Phase 4 → `solution-engineer`).
 
-See [`personas/README.md`](personas/README.md) for full details.
+Vibe has no persona concept: every file in `personas/` is a skill like those in `skills/`. The directory split is organizational only, and files may say `skill` or `persona` for the same mechanism.
 
 | Persona | Model-invocable | Description |
 | --- | --- | --- |
@@ -138,11 +138,13 @@ ln -sfn "$(pwd)/ai/skills" ~/.grok/skills
 
 ### Mistral Vibe
 
-Vibe loads user config from `~/.vibe/`. Project-scoped config can also live in `.vibe/config.toml` inside a repo.
+Vibe loads user config from `~/.vibe/`. Project-scoped config can also live in `.vibe/config.toml` inside a repo. Vibe discovers skills from `~/.vibe/skills/<name>/SKILL.md`. Both `skills/` and `personas/` are skills to Vibe, so symlink each one you want into `~/.vibe/skills/`:
 
 ```sh
-mkdir -p ~/.vibe
-ln -sfn "$(pwd)/ai/personas" ~/.vibe/personas
+mkdir -p ~/.vibe/skills
+ln -sfn "$(pwd)/ai/skills/ask-the-expert" ~/.vibe/skills/ask-the-expert
+ln -sfn "$(pwd)/ai/personas/code-reviewer" ~/.vibe/skills/code-reviewer
+# repeat for each skill and persona you want
 ```
 
 ### Config (`grok/config.toml`)
@@ -171,11 +173,11 @@ ln -sfn "$(pwd)/ai/personas" ~/.vibe/personas
 | Scope | Grok Build | Mistral Vibe |
 | --- | --- | --- |
 | User config | `~/.grok/config.toml` | `~/.vibe/config.toml` |
-| User skills | `~/.grok/skills/<name>/SKILL.md` | — |
-| User personas | — | `~/.vibe/personas/<name>/SKILL.md` |
+| User skills | `~/.grok/skills/<name>/SKILL.md` | `~/.vibe/skills/<name>/SKILL.md` |
+| User personas | — | `~/.vibe/skills/<name>/SKILL.md` (personas are skills in Vibe) |
 | Project config | `.grok/config.toml` | `.vibe/config.toml` |
-| Project skills | `.grok/skills/` | — |
-| Project personas | — | `.vibe/personas/` |
+| Project skills | `.grok/skills/` | `.vibe/skills/` |
+| Project personas | — | `.vibe/skills/` (same directory as skills) |
 
 ### MCP config
 

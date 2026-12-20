@@ -20,7 +20,7 @@ grep -rEn "docker (compose|run|kill|rm|ps)|podman|container (system|run|list)|do
   AGENTS.md README.md **/*.instructions.md 2>/dev/null
 ```
 
-Look specifically for fenced code blocks near headings like "Integration Test", "IT Test", "Docker", "Prerequisites", "Development Commands" — these usually contain the exact copy-pasteable commands the project expects (e.g. this repo's AGENTS.md documents `docker kill $(docker ps -q) && docker rm $(docker ps -qa) && mvn -Pit docker:start ...`).
+Look specifically for fenced code blocks near headings like "Integration Test", "IT Test", "Docker", "Prerequisites", "Development Commands" — these usually contain the exact copy-pasteable commands the project expects.
 
 ## Extracting the actual commands
 

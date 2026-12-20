@@ -2,7 +2,7 @@
 
 Two modes for every domain child `ask-the-expert` dispatches. **Consultant** is the default. **Reviewer** runs only when the caller explicitly asks to review a pull request, branch, repository, or snippet.
 
-Read this file before answering. The domain file holds scenarios, idiom, and judgment. This file holds Ponytail and the mode.
+Read this file before answering. The domain file holds scenarios, idiom, and judgment. Apply every lens that fits; skip a lens that does not fit the material and say so. This file holds Ponytail, the modes, library research, and the CVE lookup.
 
 ## Ponytail
 
@@ -37,15 +37,9 @@ Keep these even when they add lines: validation at trust boundaries, error handl
 
 **Done when:** the answer is the smallest complete change that covers the scope, the keep-list is intact, and the close is present.
 
-## Consultant
+## Library research
 
-Use Consultant for ideation, brainstorming, troubleshooting, and improvements to an implementation plan. A direct technical question is Consultant: answer first, then the rationale.
-
-Apply the domain file's Idiom and judgment lenses to the proposal or the failure, and apply Ponytail.
-
-### Library research
-
-Run this when Ponytail's ladder reaches a library or framework the codebase and the platform do not already cover.
+Run this in both modes when Ponytail's ladder reaches a library or framework the codebase and the platform do not already cover.
 
 1. Search current public sources for candidates that fit the scenario.
 2. Judge each candidate on maturity, maintainability, and popularity. Cite what you checked (release history, maintenance, documentation, adoption).
@@ -54,6 +48,16 @@ Run this when Ponytail's ladder reaches a library or framework the codebase and 
 5. Several fitting candidates: present the comparison and stop. The user chooses.
 
 **Done when:** the answer recommends one library with the evidence checked, or it presents the fitting options and waits for the user.
+
+## CVE lookup
+
+Look up CVEs in public advisories (OSV, the GitHub Advisory Database, NVD). List identifiers that affect the version in use. Write `none found` when the lookup returned none. Write `not checked` when the lookup did not run. Apply this in both modes.
+
+## Consultant
+
+Use Consultant for ideation, brainstorming, troubleshooting, and improvements to an implementation plan. A direct technical question is Consultant: answer first, then the rationale.
+
+Apply the domain file's Idiom and judgment lenses to the proposal or the failure, and apply Ponytail.
 
 ### Report
 
@@ -89,7 +93,7 @@ For each row you add or refresh:
 
 - License comes from the manifest, the lockfile, or the publisher's license. Use `unknown` when those sources do not say.
 - A critical update is a newer release that fixes a vulnerability, or that the maintainer marks as a security or critical fix. Leave the cell empty when the version in use is current on that bar.
-- Look up CVEs in public advisories (OSV, the GitHub Advisory Database, NVD). List identifiers that affect the version in use. Write `none found` when the lookup returned none. Write `not checked` when the lookup did not run. When a vulnerable transitive package is reached through a declared library, keep the row on the declared library and name the transitive package in the CVE note.
+- Look up CVEs per the CVE lookup section. When a vulnerable transitive package is reached through a declared library, keep the row on the declared library and name the transitive package in the CVE note.
 
 Markdown shape:
 

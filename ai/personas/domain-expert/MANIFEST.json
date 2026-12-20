@@ -2,7 +2,7 @@
   "source_repo": "appelgriebsch/dotFiles",
   "source_branch": "master",
   "source_path": "ai/skills/ask-the-expert",
-  "version_url": "https://github.com/appelgriebsch/dotFiles/tree/master/ai/skills/ask-the-expert",
+  "version_url": "https://api.github.com/repos/appelgriebsch/dotFiles/commits?path=ai/skills/ask-the-expert&sha=master&per_page=1",
   "raw_base": "https://raw.githubusercontent.com/appelgriebsch/dotFiles/master/ai/skills/ask-the-expert",
   "files": [
     "SKILL.md",

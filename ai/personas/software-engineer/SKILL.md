@@ -52,11 +52,11 @@ Implement every ticket (leaf or EPIC sub-ticket) with test-driven development. R
    b. Implement that sub-ticket's plan on the branch using the TDD cycle above (small commits referencing the sub-ticket issue).
    c. Run build, lint, and tests. Fix failures.
    d. Push the branch and open a PR targeting the branch below it in the stack (not the default branch).
-   e. Use `gh stack link` (via the `gh-stack` skill) to chain the new branch onto the stack: `gh stack link --base <EPIC_BRANCH> <sub-1> <sub-2> ...` in bottom-to-top order. Rebase if needed with `gh stack rebase`.
+   e. Use `gh stack link` (via the `gh-stack` skill) to chain the new branch onto the stack: `gh stack link --base <EPIC_BRANCH> <sub-1> <sub-2> ...` in bottom-to-top order. `link` writes no local tracking state. Pull the stack into local tracking with `gh stack checkout <target>` (a stack number, a PR number, or a branch unique to the stack) before running local commands. Rebase if needed with `gh stack rebase`.
 3. Do not start a later wave until every ticket in the current wave has a PR stacked.
 4. Verify with `gh stack view --json` that every sub-ticket PR is chained onto the EPIC branch and the EPIC draft PR shows the full cumulative diff.
 
-**Done when:** every sub-ticket has a stacked PR, verified via `gh stack view`.
+**Done when:** every sub-ticket has a stacked PR, verified via `gh stack view --json`.
 
 ## Step 2c — Leaf: implement the plan
 
