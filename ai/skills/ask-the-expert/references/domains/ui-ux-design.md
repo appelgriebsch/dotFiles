@@ -31,6 +31,10 @@ Apply these with it:
 - An error names the field and the correction, and sits on that field.
 - A reversible action offers undo. A destructive action names the verb and asks for confirmation only when undo is impossible.
 - Words match the resolved design system: one noun for one concept.
+- Implement dark mode with CSS custom properties and `prefers-color-scheme`. Keep contrast and component states visible in both schemes.
+- Externalize i18n strings before adding a new language. Keep plural and interpolation rules with the translation catalog.
+- Use a form library with schema validation for forms that need reusable validation rules. Keep field errors next to the field.
+- Prefer CSS transitions for simple state changes. Use a motion library when choreography needs coordination. Honor `prefers-reduced-motion`.
 
 ## Judgment
 
