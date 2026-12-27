@@ -4,7 +4,7 @@ description: Consult domain specialists. Use for Consultant work (ideation, brai
 argument-hint: "Describe the code, technology, design question, or problem you would like expert input on."
 ---
 
-Orchestrate specialist input: match every technology in the screening **corpus** to a table domain or a repo-defined expert, dispatch all matches in parallel as general-purpose children, synthesize by mode. Domain judgment comes from those children. Ponytail, the modes, library research, and the bill of materials are defined in [`references/modes.md`](references/modes.md). Each child reads that file and exactly one domain definition: a file under [`references/domains/`](references/domains/) for a table domain, or the matching `## Expert: <id>` section of the corpus-root `AGENTS.md` for a repo-defined expert. The domain definition holds scenarios, idiom, and judgment, and optionally a response and a bill-of-materials note.
+Orchestrate specialist input: match every technology in the screening **corpus** to a table domain or a repo-defined expert, dispatch all matches in parallel as general-purpose children, run a focused second pass per domain, synthesize by mode. Domain judgment comes from those children. Ponytail, the modes, library research, the focused second pass, and the bill of materials are defined in [`references/modes.md`](references/modes.md). Each child reads that file and exactly one domain definition: a file under [`references/domains/`](references/domains/) for a table domain, or the matching `## Expert: <id>` section of the corpus-root `AGENTS.md` for a repo-defined expert. The domain definition holds scenarios, idiom, and judgment, and optionally a response and a bill-of-materials note.
 
 ## Available experts
 
@@ -131,17 +131,27 @@ Each child prompt includes:
 - Note that other children are running in parallel on sibling domains (cover cross-cutting concerns in your domain; drop pure duplicate work). A vulnerability and its mitigation are not duplicate work: the `security` child keeps every one
 - On **Reviewer**: "Return your bill-of-materials rows. The orchestrator stores the bill of materials."
 
-**Done when:** every `yes` row has child output in hand (or a hard invocation failure reported for that domain).
+**Done when:** every `yes` row has first-pass child output in hand (or a hard invocation failure reported for that domain).
+
+## Step 3b — Focused second pass (default)
+
+After Step 3 returns, dispatch a **second child per matched domain** with the same domain definition, mode, focus material, screening corpus, revision, and glossary as the first pass. The second child does **not** see the first child's findings. Its prompt adds the **focused second-pass lens** from [`references/modes.md`](references/modes.md): look specifically for issues commonly missed on a first read — edge cases, error handling gaps, boundary conditions, concurrency, input validation, resource leaks, backward-compatibility breaks (Reviewer); unstated assumptions, missing risks, unconsidered alternatives (Consultant). Report only new findings; if none, say so.
+
+Spawn all second-pass children **in parallel** (one turn when the runtime allows).
+
+**Opt-out.** Skip this step when the caller explicitly asks for a single-pass or quick review.
+
+**Done when:** every `yes` row has both first-pass and second-pass child output in hand (or a hard invocation failure reported for that domain and pass).
 
 ## One domain
 
-Use this when a caller already names one domain and wants that child only. The domain id may be a table domain or a repo-defined `## Expert: <id>` id. Skip Step 2. Spawn one general-purpose child with the Step 3 prompt for that domain id, mode, question, focus, and revision. A signal-gathering run adds: "Leave the bill of materials unwritten."
+Use this when a caller already names one domain and wants that child only. The domain id may be a table domain or a repo-defined `## Expert: <id>` id. Skip Step 2. Spawn one general-purpose child with the Step 3 prompt for that domain id, mode, question, focus, and revision, then a second child with the Step 3b focused second-pass prompt. A signal-gathering run adds: "Leave the bill of materials unwritten."
 
-**Done when:** that single child has returned, or the invocation failure is reported.
+**Done when:** both children have returned, or the invocation failure is reported.
 
 ## Step 4 — Synthesize
 
-Merge into one coherent answer. Lead with **Experts consulted** (domain ids + why, tied to corpus evidence, + source: table file or root-AGENTS.md expert section). Resolve contradictions with explicit tradeoffs; drop pure redundancy. Keep the recommendation inside the smallest complete change [`references/modes.md`](references/modes.md) defines. For unmatched non-table tech, state that no specific expert exists and repeat the no-expert hint from Step 2.
+Merge into one coherent answer. Lead with **Experts consulted** (domain ids + why, tied to corpus evidence, + source: table file or root-AGENTS.md expert section). For each domain, merge first-pass and second-pass findings: deduplicate issues found by both passes, keep second-pass-only findings (they surface edge cases and blind spots the first pass missed). Resolve contradictions with explicit tradeoffs; drop pure redundancy. Keep the recommendation inside the smallest complete change [`references/modes.md`](references/modes.md) defines. For unmatched non-table tech, state that no specific expert exists and repeat the no-expert hint from Step 2.
 
 When any child leaves a library choice open, list the options and leave the choice to the user. When children recommend different libraries for the same job, present each option with the evidence that child cited and leave the choice to the user.
 
@@ -158,4 +168,4 @@ Merge the children's Ponytail closes into one close of one or two lines: what th
 
 Return only the consultation — no code writes or tickets unless explicitly asked. The Reviewer bill of materials is that ask: the synthesis includes its path.
 
-**Done when:** synthesized answer is returned, every matched domain's input is reflected (or failure called out), the Experts consulted list matches the inventory `yes` set (table + repo-defined), and the Ponytail close is present. On Reviewer, the bill of materials is stored and named in the synthesis, including critical updates and CVEs. When `security` matched, every vulnerability and its mitigation is in the answer.
+**Done when:** synthesized answer is returned, every matched domain's first-pass and second-pass input is reflected (or failure called out), the Experts consulted list matches the inventory `yes` set (table + repo-defined), and the Ponytail close is present. On Reviewer, the bill of materials is stored and named in the synthesis, including critical updates and CVEs. When `security` matched, every vulnerability and its mitigation is in the answer.
