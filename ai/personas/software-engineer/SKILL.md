@@ -33,6 +33,8 @@ Implement every ticket (leaf or EPIC sub-ticket) with test-driven development. R
 4. Commit the test and the implementation with a small, well-scoped commit that references the Issue.
 5. If a plan step cannot be tested (for example pure configuration or documentation), say so explicitly and name the reason. Do not skip the test silently.
 
+For integration tests that need real services (databases, message brokers, etc.), default to Testcontainers. Use the `test-containers` skill to start and stop the required containers.
+
 **Done when:** every planned behavior has a test that failed before the implementation and passes after it.
 
 ## Step 2a — EPIC: resolve sub-ticket sequence
