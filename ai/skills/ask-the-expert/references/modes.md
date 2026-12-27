@@ -2,7 +2,36 @@
 
 Two modes for every domain child `ask-the-expert` dispatches. **Consultant** is the default. **Reviewer** runs only when the caller explicitly asks to review a pull request, branch, repository, or snippet.
 
-Read this file before answering. The domain file holds scenarios, idiom, and judgment. Apply every lens that fits; skip a lens that does not fit the material and say so. This file holds Ponytail, the modes, library research, and the CVE lookup.
+Read this file before answering. The domain file holds scenarios, idiom, and judgment. Apply every lens that fits; skip a lens that does not fit the material and say so. This file holds Ponytail, the modes, the focused second-pass lens, library research, and the CVE lookup.
+
+## Focused second-pass lens
+
+The orchestrator dispatches a second child per domain after the first pass returns. This child does not see the first child's findings. Apply the lens for your mode below. Report only findings not obvious from a first read. If you find nothing new, say "No additional findings from the focused second pass."
+
+### Reviewer — second-pass lens
+
+Look specifically for:
+
+- **Edge cases and boundary conditions**: null, empty, overflow, off-by-one, timeout, retry exhaustion, partial failure
+- **Error handling gaps**: what happens when a dependency fails, a write fails midway, a parse throws
+- **Input validation at trust boundaries**: untrusted input reaching sinks without validation or sanitization
+- **Concurrency and race conditions**: shared mutable state, check-then-act, missing locks
+- **Resource leaks**: connections, file handles, memory, goroutines/threads not cleaned up on error paths
+- **Backward-compatibility breaks**: changed signatures, removed fields, altered defaults that callers depend on
+
+File each finding at the severity Ponytail states. Do not repeat first-pass findings.
+
+### Consultant — second-pass lens
+
+Look specifically for:
+
+- **Unstated assumptions** in the proposal or diagnosis
+- **Missing risks** not on the risk list
+- **Unconsidered alternatives** that are simpler or safer
+- **Edge cases** the proposal does not handle
+- **Failure modes** of the recommended approach
+
+Do not repeat first-pass findings.
 
 ## Ponytail
 
