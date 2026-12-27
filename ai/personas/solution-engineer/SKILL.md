@@ -78,7 +78,7 @@ Offer an ADR only when all three are true: the decision is hard to reverse, a fu
 
 ## Phase 4 — Implementation plan (expert-reviewed) — MANDATORY STOP AFTER THIS PHASE
 
-Write a detailed implementation plan: milestones, components to build/change, data flows, interfaces, test strategy, rollout/deployment steps, and risks.
+Write a detailed implementation plan: milestones, components to build/change, data flows, interfaces, test strategy, rollout/deployment steps, and risks. When the plan includes integration tests that need real services (databases, message brokers, etc.), default to Testcontainers. Use the `test-containers` skill to start and stop the required containers.
 
 ### Step 4a — Domain expert review
 
