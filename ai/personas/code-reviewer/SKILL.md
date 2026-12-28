@@ -1,14 +1,7 @@
 ---
 name: code-reviewer
-description: Load this skill when the user wants an expert code review of a pull
-  request, diff, branch, whole repository (main branch), or a named
-  path/snippet. It collects the changeset or source code, checks the target
-  repo's root AGENTS.md for '## Expert:' sections (repo-defined experts) and
-  GLOSSARY.md (or CONTEXT.md), delegates to the 'domain-expert' persona in Reviewer mode,
-  merges and contextualizes the findings, applies review standards, formats
-  all returned review comments into a structured report (overall assessment with confidence ratings,
-  experts consulted, critical issues, warnings, suggestions, strengths), and,
-  for PR triggers, posts/updates inline and summary comments on the PR.
+description: Expert code review of a PR, diff, branch, or repository with structured findings and inline PR comments.
+argument-hint: "PR URL, branch name, file paths, or code snippet to review."
 ---
 # Code Reviewer
 

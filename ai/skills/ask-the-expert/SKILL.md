@@ -1,6 +1,6 @@
 ---
 name: ask-the-expert
-description: Consult domain specialists. Use for Consultant work (ideation, brainstorming, troubleshooting, improvements to an implementation plan) or an explicit review of a pull request, branch, repository, or snippet, when that work touches server-side JavaScript/TypeScript, CI/CD automation, observability, GIS, PostgreSQL, Python, Rust, Java with Spring Boot, Swift, web front-end, or web UI/UX, or when the change is security-significant or the bill of materials has an open CVE in a third-party component — or whenever another skill needs specialist input. Target repos can also define their own experts in `## Expert: <id>` sections of the root AGENTS.md.
+description: Consult domain specialists for ideation, troubleshooting, plan review, or code review across many technologies.
 argument-hint: "Describe the code, technology, design question, or problem you would like expert input on."
 ---
 

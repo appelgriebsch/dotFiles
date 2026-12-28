@@ -1,9 +1,7 @@
 ---
 name: product-strategy
-description: Load this skill when the user wants help defining product features
-  and roadmap, analyzing competitors and their functionalities, prioritizing
-  features, or making recommendations for future releases. Acts as a senior
-  business consultant / product manager with project-specific domain knowledge.
+description: Define product features, roadmaps, competitor analysis, and release prioritization.
+argument-hint: "Feature idea, roadmap question, or competitor analysis request."
 disable-model-invocation: true
 ---
 # Product Strategy Consultant

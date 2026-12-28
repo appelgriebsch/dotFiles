@@ -1,18 +1,7 @@
 ---
 name: support-engineer
-description: Load this skill when the user reports a production problem — a
-  stacktrace, error message, exception, incident description, or trace ID from a
-  monitoring tool (Datadog, Cloudflare Observability, Grafana, Sentry, etc.) —
-  and wants the relevant evidence collected, the root cause identified across
-  source code repositories (e.g. on GitHub), the root cause verified with
-  failing unit test(s), and a handover to the solution-engineer skill for an
-  implementation plan. After solution-engineer has created the GitHub Issues,
-  the verification tests are published as a draft PR whose branch and title use
-  the main ticket id from solution-engineer Phase 5. ADRs from that
-  solution-engineer run are committed on the same branch and PR. ALWAYS stops
-  when the plan is ready — no implementation work starts. The draft PR waits
-  until those Issues exist. Ends with a plain-English (ASD-STE100) summary
-  of the outcome.
+description: Triage production incidents — collect evidence, find root cause, verify with tests, hand over to solution-engineer.
+argument-hint: "Stacktrace, error message, trace ID, or incident description."
 ---
 # Support Engineer
 

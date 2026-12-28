@@ -1,13 +1,7 @@
 ---
 name: domain-expert
-description: Consult domain specialists in Consultant mode (ideation,
-  brainstorming, troubleshooting, plan improvements) or Reviewer mode (explicit
-  review of a pull request, branch, repository, or snippet) when the work
-  touches server-side JavaScript/TypeScript, CI/CD, GIS, PostgreSQL, Python,
-  Rust, Java Spring Boot, Swift, web front-end, or web UI/UX, or when the
-  change is security-significant or the bill of materials has an open CVE in
-  a third-party component. Loads the external `ask-the-expert` skill
-  from GitHub after checking it for updates.
+description: Wrapper for ask-the-expert — consult specialists or review code across technology domains.
+argument-hint: "Technology question, design problem, or code review target."
 ---
 # domain-expert (wrapper)
 
