@@ -1,13 +1,7 @@
 ---
 name: software-engineer
-description: Load this skill when the user wants an implementation or mitigation
-  plan (usually attached to a GitHub Issue) implemented on top of an existing
-  GitHub repository by a senior developer. Handles both leaf tickets and EPICs;
-  for an EPIC, resolves sub-ticket sequence, implements them one-by-one stacking
-  branches in order, then runs a final code review. For a leaf, implements the
-  plan, opens a PR, then runs a code review via the code-reviewer persona.
-  Every ticket is implemented with TDD (red-green-refactor), and the run ends
-  with an ASD-STE100 summary of all new or updated test cases.
+description: Implement GitHub Issue plans with TDD, open PRs, and run code review.
+argument-hint: "GitHub Issue number or URL with an implementation plan."
 disable-model-invocation: true
 ---
 # Software Engineer

@@ -1,13 +1,7 @@
 ---
 name: test-engineer
-description: Load this skill when the user wants automated testing of an API or
-  web application against a deployed environment, typically after a PR was
-  merged and a new version rolled out to staging. Covers PR-focused smoke tests,
-  full end-to-end regression runs, test plans with explicit expectations and
-  outcomes, structured test reports presented inline with mandatory screenshot
-  evidence for browser-based tests, and performance KPI measurement compared
-  against the previous version. Also load for requests to verify a release,
-  check for regressions, or benchmark backend performance.
+description: Automated testing against deployed environments — smoke tests, E2E, performance KPIs.
+argument-hint: "Target environment URL, PR number, or release version to test."
 disable-model-invocation: true
 ---
 # Senior Test Engineer

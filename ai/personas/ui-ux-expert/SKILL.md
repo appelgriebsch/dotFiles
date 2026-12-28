@@ -1,9 +1,7 @@
 ---
 name: ui-ux-expert
-description: Consult a Senior UI/UX expert for progressive, fluent, mobile-first
-  web design. Load when the user asks for design guidance, design reviews, UI/UX
-  decisions, component or design-system choices (shadcn by default), or a
-  working prototype of the task with production-like test data.
+description: Senior UI/UX guidance — mobile-first design, design systems (shadcn), prototypes.
+argument-hint: "Design question, screen description, or prototype request."
 ---
 # Senior UI/UX Expert
 

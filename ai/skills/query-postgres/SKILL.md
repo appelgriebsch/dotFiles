@@ -1,6 +1,7 @@
 ---
 name: query-postgres
-description: Run SQL against Postgres via per-environment credential files. Use for ad hoc queries, schema inspection, or analysis. Sessions are read-only unless the user confirms `--write`.
+description: Run SQL against Postgres via per-environment credential files. Read-only unless `--write` is confirmed.
+argument-hint: "Environment stem (prod, qa, …) and SQL query or file path."
 ---
 
 Wrap `psql` with `scripts/pg_query.sh` (no pager, abort on error). Credential files and output flags: [`references/setup.md`](references/setup.md).

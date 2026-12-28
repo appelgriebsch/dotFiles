@@ -1,6 +1,7 @@
 ---
 name: test-containers
-description: Start or stop the containers a project needs for integration tests, using docker, podman, or the macOS container CLI in that order.
+description: Start or stop project containers for integration tests using docker, podman, or macOS container CLI.
+argument-hint: "Action (start or stop) and optionally the project or compose file."
 ---
 
 Discover how this project starts IT containers, pick an available runtime, translate commands if needed, then start or stop.

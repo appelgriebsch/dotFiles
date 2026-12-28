@@ -1,18 +1,7 @@
 ---
 name: solution-engineer
-description: Load this skill when the user gives a task description or GitHub
-  Issue and wants a full solution-engineering pass — research the option space
-  (Ponytail FULL mindset), pick architecture and technology, grill the user to
-  resolve unknowns, and produce an implementation plan reviewed by domain-expert
-  and, when frontend work is involved, also by ui-ux-expert. The skill ALWAYS
-  stops when the plan is ready; no implementation work starts, and no tickets
-  or ADRs are created, unless the user explicitly asks to continue. On continue,
-  Phase 5 records the plan as GitHub Issue(s).
-  When support-engineer invoked this skill and holds verification tests,
-  hand it the main ticket id (Phase 5) before Phase 6 so its tests use that id.
-  Phase 6 always commits its ADRs on the main-ticket branch and opens or updates
-  the draft PR for that id. Then the process stops — never any implementation.
-  Ends with a plain-English (ASD-STE100) summary and a Mermaid architecture diagram.
+description: Full solution design — research options, pick architecture, produce expert-reviewed implementation plan.
+argument-hint: "Task description or GitHub Issue URL."
 ---
 # Solution Engineer
 
